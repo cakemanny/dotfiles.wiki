@@ -54,3 +54,14 @@ docker cp vmprep:/usr/lib/u-boot/qemu-riscv64_smode/u-boot.bin u-boot/qemu-riscv
 mkdir -p opensbi/generic/
 docker cp vmprep:/usr/lib/riscv64-linux-gnu/opensbi/generic/fw_jump.bin opensbi/generic/.
 ```
+
+
+To make it easy to connect to I add a host alias to the end of `~/.ssh/config`
+```
+Host debian-riscv64
+    HostName localhost
+    User dan
+    Port 22322
+    IdentityFile ~/.ssh/id_ed25519
+    ForwardAgent yes
+```
